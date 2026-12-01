@@ -1,0 +1,216 @@
+import 'package:flutter/material.dart';
+
+import '../theme/app_theme.dart';
+
+class AuthPageScaffold extends StatelessWidget {
+  final List<Widget> cardChildren;
+
+  const AuthPageScaffold({super.key, required this.cardChildren});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: AppColors.pageBase,
+      resizeToAvoidBottomInset: true,
+      body: Stack(
+        children: [
+          const Positioned(
+            top: 0,
+            left: 0,
+            right: 0,
+            child: IgnorePointer(
+              ignoring: true,
+              child: AuthHeroPanel(),
+            ),
+          ),
+          Positioned(
+            top: AppSizes.authHeroTop,
+            left: 0,
+            right: 0,
+            bottom: 0,
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.space8,
+                    vertical: AppSpacing.space13,
+                  ),
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      minHeight: constraints.maxHeight - (AppSpacing.space13 * 2),
+                    ),
+                    child: Center(
+                      child: SizedBox(
+                        width: double.infinity,
+                        child: AuthFormCard(children: cardChildren),
+                      ),
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class AuthHeroPanel extends StatelessWidget {
+  const AuthHeroPanel({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: AppSizes.authHero,
+      width: double.infinity,
+      child: Stack(
+        children: [
+          Positioned.fill(
+            child: DecoratedBox(
+              decoration: ShapeDecoration(
+                gradient: AppGradients.authHero,
+                shape: RoundedRectangleBorder(borderRadius: AppRadius.authHero),
+              ),
+            ),
+          ),
+          const Positioned(
+            left: 326,
+            top: -64,
+            child: Opacity(
+              opacity: 0.10,
+              child: _HeroBubble(width: 128, height: 128),
+            ),
+          ),
+          const Positioned(
+            left: -48,
+            top: 194,
+            child: Opacity(
+              opacity: 0.10,
+              child: _HeroBubble(width: 96, height: 96),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _HeroBubble extends StatelessWidget {
+  final double width;
+  final double height;
+
+  const _HeroBubble({required this.width, required this.height});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: width,
+      height: height,
+      decoration: ShapeDecoration(
+        color: AppColors.pureSurface,
+        shape: RoundedRectangleBorder(borderRadius: AppRadius.pill),
+      ),
+    );
+  }
+}
+
+class AuthBrandHeader extends StatelessWidget {
+  const AuthBrandHeader({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          spacing: AppSpacing.space4,
+          children: [
+            Text(
+              'QUIZRUSH',
+              textAlign: TextAlign.center,
+              style: AppTextStyles.brandWordmark,
+            ),
+          ],
+        ),
+        Padding(
+          padding: const EdgeInsets.only(top: AppSpacing.space4),
+          child: Opacity(
+            opacity: 0.90,
+            child: Text(
+              'Mulai petualangan cerdasmu sekarang!',
+              textAlign: TextAlign.center,
+              style: AppTextStyles.heroTagline,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class AuthFormCard extends StatelessWidget {
+  final List<Widget> children;
+
+  const AuthFormCard({super.key, required this.children});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(AppSpacing.space10),
+      clipBehavior: Clip.antiAlias,
+      decoration: ShapeDecoration(
+        color: AppColors.pureSurface,
+        shape: RoundedRectangleBorder(borderRadius: AppRadius.authCard),
+        shadows: AppShadows.authCard,
+      ),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        spacing: AppSpacing.space16,
+        children: children,
+      ),
+    );
+  }
+}
+
+
+class AuthPageFooter extends StatelessWidget {
+  final String text;
+  final String linkText;
+  final VoidCallback? onLinkTap;
+
+  const AuthPageFooter({
+    super.key,
+    required this.text,
+    required this.linkText,
+    this.onLinkTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(top: AppSpacing.space4),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        spacing: AppSpacing.space2,
+        runSpacing: AppSpacing.space1,
+        children: [
+          Text(text, style: AppTextStyles.bodySecondary),
+          GestureDetector(
+            onTap: onLinkTap,
+            child: Text(linkText, style: AppTextStyles.authFooterLink),
+          ),
+        ],
+      ),
+    );
+  }
+}
